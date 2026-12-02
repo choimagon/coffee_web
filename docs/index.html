@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f2eb">
+  <meta name="description" content="원두량에 맞춰 핫·아이스 핸드드립의 물량과 주입 시간을 계산하세요.">
+  <title>Brew Notes · 핸드드립 레시피</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="brew.js" defer></script>
+</head>
+<body>
+  <header class="masthead wrap">
+    <span class="brand-mark" aria-hidden="true"><span class="bean"></span></span>
+    <h1 class="brand-name" lang="en">Brew Notes</h1>
+  </header>
+
+  <main class="wrap">
+    <div class="brew-grid">
+      <section class="settings paper" aria-labelledby="settings-title">
+        <h2 id="settings-title">추출 설정</h2>
+
+        <fieldset class="mode-switch">
+          <legend class="sr-only">추출 방식</legend>
+          <label class="mode-option">
+            <input type="radio" name="mode" value="hot" checked>
+            <span><span class="mode-icon" aria-hidden="true">♨</span> 핫</span>
+          </label>
+          <label class="mode-option">
+            <input type="radio" name="mode" value="ice">
+            <span><span class="mode-icon" aria-hidden="true">❄︎</span> 아이스</span>
+          </label>
+        </fieldset>
+
+        <div class="weight-setting">
+          <label for="dose">원두량<span class="sr-only">(그램)</span></label>
+          <div class="weight-box">
+            <button type="button" class="stepper" id="decrease" aria-label="원두량 1그램 줄이기">−</button>
+            <div class="weight-value">
+              <input type="number" inputmode="decimal" id="dose" min="0.01" step="0.01" value="20" aria-describedby="dose-hint" required>
+              <span class="weight-unit" aria-hidden="true">g</span>
+            </div>
+            <button type="button" class="stepper" id="increase" aria-label="원두량 1그램 늘리기">+</button>
+          </div>
+          <p class="dose-hint" id="dose-hint">
+            <span id="ratio-hint">원두와 물의 비율 <strong id="ratio">1:15</strong></span>
+            <span id="dose-error" hidden>0보다 큰 원두량을 소수점 둘째 자리까지 입력해 주세요.</span>
+          </p>
+        </div>
+      </section>
+
+      <section class="recipe paper" aria-labelledby="recipe-title">
+        <header class="recipe-header">
+          <div>
+            <h2 id="recipe-title">물 붓는 순서</h2>
+            <p class="recipe-interval"><span class="clock-icon" aria-hidden="true"></span><span id="interval">30초</span> 간격</p>
+          </div>
+          <div class="water-total">
+            <span>총 물량</span>
+            <span class="water-number"><strong id="water">300</strong> <span class="unit">g</span></span>
+          </div>
+        </header>
+
+        <ol class="pour-list">
+          <li class="pour-row bloom">
+            <time datetime="PT0S">0:00</time>
+            <span class="pour-marker" aria-hidden="true"></span>
+            <span class="pour-label">뜸 들이기</span>
+            <span class="pour-amount"><strong>60</strong> <span class="unit">g</span></span>
+          </li>
+          <li class="pour-row">
+            <time datetime="PT30S">0:30</time>
+            <span class="pour-marker" aria-hidden="true"></span>
+            <span class="pour-label">1차 주입</span>
+            <span class="pour-amount"><strong>80</strong> <span class="unit">g</span></span>
+          </li>
+          <li class="pour-row">
+            <time datetime="PT60S">1:00</time>
+            <span class="pour-marker" aria-hidden="true"></span>
+            <span class="pour-label">2차 주입</span>
+            <span class="pour-amount"><strong>80</strong> <span class="unit">g</span></span>
+          </li>
+          <li class="pour-row">
+            <time datetime="PT90S">1:30</time>
+            <span class="pour-marker" aria-hidden="true"></span>
+            <span class="pour-label">3차 주입</span>
+            <span class="pour-amount"><strong>80</strong> <span class="unit">g</span></span>
+          </li>
+        </ol>
+        <p class="sr-only" id="recipe-update" aria-live="polite" aria-atomic="true"></p>
+      </section>
+    </div>
+
+    <details class="tips paper">
+      <summary>
+        <span class="tip-mark" aria-hidden="true">✦</span>
+        <span class="tip-title">추출 팁</span>
+        <span class="tip-chevron" aria-hidden="true"></span>
+      </summary>
+      <div class="tip-content">
+        <section aria-labelledby="troubleshoot-title">
+          <h3 id="troubleshoot-title">맛이 기대와 다를 때</h3>
+          <dl class="flavor-fixes">
+            <div>
+              <dt>연하고 밋밋할 때</dt>
+              <dd>원두를 더 가늘게 갈고 물 온도를 높여 보세요.</dd>
+            </div>
+            <div>
+              <dt>쓰고 입안이 건조할 때</dt>
+              <dd>원두를 더 굵게 갈고 물 온도를 낮춰 보세요.</dd>
+            </div>
+          </dl>
+        </section>
+        <section aria-labelledby="profile-title">
+          <h3 id="profile-title">주입량으로 맛 조절하기</h3>
+          <p>뜸을 들인 뒤 세 번에 60 g씩 붓는 레시피를 다음처럼 바꿔 보세요.</p>
+          <table class="profile-table">
+            <thead>
+              <tr><th scope="col">강조할 맛</th><th scope="col">1차</th><th scope="col">2차</th><th scope="col">3차</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">산미와 향</th><td class="emphasis">80 g</td><td>50 g</td><td>50 g</td></tr>
+              <tr><th scope="row">단맛과 균형</th><td>50 g</td><td class="emphasis">80 g</td><td>50 g</td></tr>
+              <tr><th scope="row">편안하고 은은한 맛 <span class="less-common">가끔</span></th><td>50 g</td><td>50 g</td><td class="emphasis">80 g</td></tr>
+            </tbody>
+          </table>
+        </section>
+      </div>
+    </details>
+  </main>
+</body>
+</html>
