@@ -15,6 +15,7 @@ const interval = document.querySelector('#interval');
 const water = document.querySelector('#water');
 const pourTimes = document.querySelectorAll('.pour-row time');
 const pourAmounts = document.querySelectorAll('.pour-amount strong');
+const pourTotals = document.querySelectorAll('.pour-total strong');
 const recipeUpdate = document.querySelector('#recipe-update');
 const grams = new Intl.NumberFormat('ko-KR', { maximumFractionDigits: 2 });
 
@@ -57,6 +58,7 @@ function showRecipe() {
   const recipe = hasDose ? calculatePour(doseHundredths, mode) : null;
   water.textContent = recipe ? grams.format(recipe.total / 100) : '–';
 
+  let cumulative = 0;
   pourTimes.forEach((time, index) => {
     const elapsed = mode.interval * index;
     const minutes = Math.floor(elapsed / 60);
@@ -64,6 +66,8 @@ function showRecipe() {
     time.dateTime = `PT${elapsed}S`;
     time.textContent = `${minutes}:${seconds}`;
     pourAmounts[index].textContent = recipe ? grams.format(recipe.pours[index] / 100) : '–';
+    if (recipe) cumulative += recipe.pours[index];
+    pourTotals[index].textContent = recipe ? grams.format(cumulative / 100) : '–';
   });
 
   recipeUpdate.textContent = recipe
